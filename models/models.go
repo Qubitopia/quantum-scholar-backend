@@ -54,26 +54,27 @@ type Test struct {
 // TestAssignedToUser model
 type TestAssignedToUser struct {
 	SomethingID      uint32 `json:"something_id" gorm:"primaryKey"`
-	TestID           uint32 `json:"test_id" gorm:"not null"`
-	CandidateID      uint32 `json:"candidate_id" gorm:"not null"`
+	TestID           uint32 `json:"test_id" gorm:"not null,index"`
+	CandidateID      uint32 `json:"candidate_id" gorm:"not null,index"`
 	CandidateEmail   string `json:"candidate_email" gorm:"not null"`
 	AttemptsAlloted  uint8  `json:"attempts_alloted" gorm:"not null"`
 	AttemptRemaining uint8  `json:"attempt_remaining"`
+	BestScore        int16  `json:"best_score"`
 	// Foreign keys
 	// Candidate User `gorm:"foreignKey:CandidateID"`
 }
 
 // Answer model
 type AnswerAttempt struct {
-	AnswerID       uint64    `json:"answer_id" gorm:"primaryKey"`
-	TestID         uint32    `json:"test_id" gorm:"not null"`
-	CandidateID    uint32    `json:"candidate_id" gorm:"not null"`
-	StartTime      time.Time `json:"start_time"`
-	Duration       uint8     `json:"duration"`
-	QuestionJSON   string    `json:"question_json" gorm:"type:jsonb"`
-	AnswerJSON     string    `json:"answer_json" gorm:"type:jsonb"`
-	EvaluationJSON string    `json:"evaluation_json" gorm:"type:jsonb"`
-	AchievedMarks  uint8     `json:"achieved_marks"`
+	AnswerAttemptID uint64    `json:"answer_attempt_id" gorm:"primaryKey"`
+	TestID          uint32    `json:"test_id" gorm:"not null"`
+	CandidateID     uint32    `json:"candidate_id" gorm:"not null"`
+	StartTime       time.Time `json:"start_time"`
+	Duration        uint8     `json:"duration"`
+	QuestionJSON    string    `json:"question_json" gorm:"type:jsonb"`
+	AnswerJSON      string    `json:"answer_json" gorm:"type:jsonb"`
+	EvaluationJSON  string    `json:"evaluation_json" gorm:"type:jsonb"`
+	AchievedMarks   int16     `json:"achieved_marks"`
 	// Foreign keys
 	// Candidate User `gorm:"foreignKey:CandidateID"`
 }
